@@ -25,6 +25,3 @@ Hasil PSNR/chi-square bisa sedikit berbeda karena pesan terenkripsi acak.
 
 Citra `soal3/cover.png` adalah citra "coffee" dari scikit-image (CC0).
 Lebih baik ganti dengan foto milik kelompok sendiri.
-# UTS_Kriptografi-Steganografi-
-# UTS_Kriptografi-Steganografi-
-# UTS_Kriptografi-Steganografi
