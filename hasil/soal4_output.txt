@@ -1,0 +1,50 @@
+=== SOAL 4: KDF + HMAC-SHA-256 ===
+Sumber kata sandi: acak sementara (demo) - nilai tidak ditampilkan
+
+Waktu penurunan kunci (1x):
+  Argon2id (t=3, m=64 MiB, p=4)     : 0.131 detik
+  PBKDF2-HMAC-SHA256 (600.000 iter) : 0.155 detik
+  -> lambat secara sengaja agar tebakan kata sandi massal mahal
+
+Paket terlindungi (disimpan/dikirim):
+  {
+    "v": 1,
+    "key_id": "kunci-2026-12",
+    "kdf": {
+      "alg": "argon2id",
+      "salt": "n7dh5EQDdn1+Vmb0vZnvLQ==",
+      "t": 3,
+      "m_kib": 65536,
+      "p": 4
+    },
+    "nonce": "t2S1hJqJVN1t6V9H3f8xCw==",
+    "ciphertext": "meLpT7u3fwsIZBBrC875rrCio2YaKkbd008XYJc+DIvsEwYWhxuxYFSXxZKlx/Rz",
+    "hmac": "115cc85e73c5a9f272749f67ce0140a8dba38781b75fbb253cdd5f1f7425a64c"
+  }
+
+Salt pesan #1: n7dh5EQDdn1+Vmb0vZnvLQ==
+Salt pesan #2: 7K9B/RFov1vNLmKuoWU3Jg==  (pesan & sandi sama, salt berbeda)
+Ciphertext sama? False
+
+Uji integritas:
+  [1. Paket asli]
+      -> DITERIMA: {"nim":"DUMMY-0001","mk":"IF502","nilai_uts":85}
+  [2a. Nilai diubah 85 -> 95, dekripsi TANPA cek HMAC (cara salah)]
+      -> {"nim":"DUMMY-0001","mk":"IF502","nilai_uts":95}   <- perubahan lolos tanpa terdeteksi!
+  [2b. Paket yang sama, DENGAN cek HMAC]
+      -> DITOLAK: HMAC tidak cocok: pesan diubah atau kunci salah
+  [3. Header key_id diubah]
+      -> DITOLAK: HMAC tidak cocok: pesan diubah atau kunci salah
+  [4. Salt diganti]
+      -> DITOLAK: HMAC tidak cocok: pesan diubah atau kunci salah
+  [5. Tag HMAC dipalsukan]
+      -> DITOLAK: HMAC tidak cocok: pesan diubah atau kunci salah
+  [6. Kata sandi salah]
+      -> DITOLAK: HMAC tidak cocok: pesan diubah atau kunci salah
+
+Rotasi kunci:
+  key_id lama: kunci-2026-12 -> key_id baru: kunci-2027-03
+  [7. Paket hasil rotasi dibuka dengan kunci baru]
+      -> DITERIMA: {"nim":"DUMMY-0001","mk":"IF502","nilai_uts":85}
+  [8. Paket hasil rotasi dibuka dengan kunci lama]
+      -> DITOLAK: HMAC tidak cocok: pesan diubah atau kunci salah

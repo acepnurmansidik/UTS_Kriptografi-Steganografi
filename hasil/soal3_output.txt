@@ -1,0 +1,28 @@
+=== SOAL 3: STEGANOGRAFI LSB ===
+Pesan dummy dienkripsi AES-256-GCM dulu, lalu disisipkan (encrypt-then-embed).
+Citra cover : cover.png  600x400 piksel, RGB
+Kapasitas   : 89996 byte (1 bit per kanal warna)
+
+Tabel 1. Kualitas citra stego dibanding cover
+Payload         Byte       MSE  PSNR (dB)     SSIM  Ekstrak OK
+kecil (~1%)      899    0.0051      71.04  0.99998        True
+25%            22499    0.1251      57.16  0.99894        True
+50%            44998    0.2497      54.16  0.99803        True
+100%           89996    0.5009      51.13  0.99627        True
+
+Tabel 2. Ketahanan pesan (payload kecil, 899 byte)
+Perlakuan                   Bit benar  PSNR vs stego  Pesan utuh
+Tanpa serangan (PNG)          100.00%              -        True
+JPEG q=95                      49.70%          37.46       False
+JPEG q=75                      51.01%          32.43       False
+JPEG q=50                      49.46%          30.50       False
+Resize 50% lalu kembali        49.83%          27.47       False
+
+Tabel 3. Serangan chi-square (p-value; ~1 = terdeteksi ada pesan)
+Citra                      5% awal  25% awal      100%
+Cover (asli)                0.0143    0.0000    0.0000
+Stego kecil (~1%)           0.9250    0.0000    0.0000
+Stego 25%                   1.0000    1.0000    0.0000
+Stego 50%                   1.0000    1.0000    0.0000
+Stego 100%                  1.0000    1.0000    1.0000
+Stego 100% teks polos       0.0000    0.0000    0.0000

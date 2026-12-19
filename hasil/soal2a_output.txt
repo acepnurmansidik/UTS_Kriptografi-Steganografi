@@ -1,0 +1,30 @@
+=== SOAL 2a: VIGENERE ===
+Kunci (dummy)          : SIBERASIA (panjang 9)
+Jumlah huruf plaintext : 792
+Plaintext (80 karakter pertama):
+  Kepada bagian akademik, bersama surat ini kami kirimkan rekapitulasi nilai ujian
+Ciphertext (80 karakter pertama):
+  CMQEUA TIGAIO EBAVMMAS, CIISSUA KCSEK IFQ KSUJ OZRAUKSV SIBAHQTMTBWZ NATAA CKMRN
+Dekripsi dengan kunci benar -> kembali ke plaintext: OK
+
+--- Serangan ciphertext-only ---
+IC plaintext  : 0.0822
+IC ciphertext : 0.0473  (mendekati acak 0,0385)
+Rata-rata IC per kandidat panjang kunci:
+  L= 1  IC=0.0473
+  L= 2  IC=0.0472
+  L= 3  IC=0.0613
+  L= 4  IC=0.0465
+  L= 5  IC=0.0461
+  L= 6  IC=0.0606
+  L= 7  IC=0.0498
+  L= 8  IC=0.0466
+  L= 9  IC=0.0805   <-- tertinggi
+  L=10  IC=0.0473
+  L=11  IC=0.0452
+  L=12  IC=0.0598
+Tebakan panjang kunci  : 9
+Kunci hasil serangan   : SIBERASIA
+Plaintext hasil serangan (80 karakter pertama):
+  KEPADA BAGIAN AKADEMIK, BERSAMA SURAT INI KAMI KIRIMKAN REKAPITULASI NILAI UJIAN
+Serangan berhasil?     : True

@@ -1,0 +1,26 @@
+=== SOAL 2b: AES-256-GCM (library cryptography) ===
+Plaintext       : {"nim": "DUMMY-0001", "mata_kuliah": "IF502", "uts": 85, "uas": null}
+AAD             : kampus=dummy;jenis=nilai;versi=1
+Panjang kunci   : 256 bit (nilai kunci tidak ditampilkan)
+Nonce (hex)     : ee504622103904da5fa2ef07  (12 byte)
+Ciphertext (hex): 666926fdbd8482ecca5464c85174e9fe8818b8bf0f3e85748e9b14ee7952d4bb5c67b396b9ecee4ed82b22ffc199e63900f7964a1a4c3ef8f840a026c00445aba651661fbb
+Tag GCM (hex)   : c7dfde963ae820c47c6768fe6394248c  (16 byte)
+Ukuran          : plaintext 69 B -> ciphertext+tag 85 B
+
+Uji dekripsi:
+  [asli] DITERIMA -> {"nim": "DUMMY-0001", "mata_kuliah": "IF502", "uts": 85, "ua...
+  [ciphertext diubah 1 bit] DITOLAK (InvalidTag) - data/kunci tidak cocok
+  [AAD diubah] DITOLAK (InvalidTag) - data/kunci tidak cocok
+  [kunci salah] DITOLAK (InvalidTag) - data/kunci tidak cocok
+  [nonce salah] DITOLAK (InvalidTag) - data/kunci tidak cocok
+
+Plaintext sama, nonce berbeda:
+  ct #1 = 666926fdbd8482ecca5464c85174e9fe...
+  ct #2 = 22dca72918428c59efd42d112e3dbf09...
+  Sama? False  -> pola plaintext tidak bocor
+
+Bahaya nonce dipakai ulang (JANGAN dilakukan):
+  C1 XOR C2 = 00000000000000000000030000000e05
+  P1 XOR P2 = 00000000000000000000030000000e05
+  Sama? True  -> penyerang yang tahu P1 bisa memperoleh P2
+  P2 terungkap tanpa kunci: NILAI MHS B = 60
